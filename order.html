@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order — The Daily Grind Café, Lahore</title>
+<meta name="description" content="Order from The Daily Grind Café: espresso drinks, Lahori breakfast and fresh pastries. Dine in at the counter or takeaway.">
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span><b>The Daily Grind</b><span>Café · Gulberg III, Lahore</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="track.html">Track my order</a>
+    </div>
+  </div>
+</nav>
+
+<main class="section" style="padding-top: 2.5rem">
+  <div class="wrap">
+    <p class="eyebrow rv">Order</p>
+    <h1 class="rv" style="--i:1; font-size: clamp(2rem, 4.5vw, 3rem)">What are you having?</h1>
+    <p class="lede rv" style="--i:2">Pick from the menu, add your name, and take your order number. Pay at the counter when you collect — cash or JazzCash.</p>
+
+    <div class="grid-2" style="margin-top: 2rem; align-items: start">
+      <div>
+        <div class="tabs" id="menu-tabs"></div>
+        <div class="grid-2" id="menu-grid" style="grid-template-columns: 1fr 1fr"></div>
+      </div>
+
+      <div class="panel" style="position: sticky; top: 90px">
+        <form id="order-form">
+          <h2 style="font-size: 1.5rem">Your order</h2>
+          <div id="cart-empty" class="muted">Nothing yet — add something from the menu.</div>
+          <div class="summary" id="cart-summary" style="margin-top: .75rem">
+            <div id="cart-lines"></div>
+            <div class="row total"><span>Total</span><span id="cart-total">Rs 0</span></div>
+          </div>
+
+          <div class="field">
+            <label for="cust-name">Your name</label>
+            <input id="cust-name" type="text" placeholder="So we can call your order" autocomplete="name" maxlength="40">
+          </div>
+
+          <div class="field">
+            <label>How are you having it?</label>
+            <div class="radio-row">
+              <button type="button" class="radio-chip on" data-type="counter">Dine-in at the counter</button>
+              <button type="button" class="radio-chip" data-type="takeaway">Takeaway</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-accent" id="place-order" disabled style="width: 100%; justify-content: center">Place order</button>
+          <p class="small muted" style="margin-top: .75rem">Pay at the counter when you collect. Your order number appears right after you place the order.</p>
+        </form>
+
+        <div id="order-done" class="success" style="display: none">
+          <p class="eyebrow" style="margin-bottom: .25rem">Order placed</p>
+          <p>Your order number is <b id="done-ref">CG-0000</b></p>
+          <p class="small">Total <b id="done-total">Rs 0</b> — pay at the counter.<br><span id="done-wait"></span></p>
+          <p style="margin-top: 1rem">
+            <a class="btn btn-dark btn-sm" id="track-link" href="track.html">Track my order</a>
+            <a class="btn btn-ghost btn-sm" href="order.html">Order something else</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>The Daily Grind Café</h3>
+      <p>MM Alam Road, Gulberg III, Lahore<br>Open daily 08:00–23:00<br>0325-5550100</p>
+    </div>
+    <div>
+      <h3>For the café</h3>
+      <p><a href="counter.html">Counter board (staff)</a><br><a href="manager.html">Manager dashboard</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/store.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/common.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

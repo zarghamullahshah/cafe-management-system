@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Grind Café — Lahore | Good coffee, no waiting around</title>
+<meta name="description" content="The Daily Grind Café, MM Alam Road, Gulberg III, Lahore. Espresso drinks, Lahori breakfast and fresh pastries — order at the counter or for takeaway, track your order number, collect in minutes. Open daily 08:00–23:00.">
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span><b>The Daily Grind</b><span>Café · Gulberg III, Lahore</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <a href="track.html">Track my order</a>
+      <a class="btn btn-dark btn-sm" href="order.html">Order now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rv">Gulberg III, Lahore · Open today 08:00–23:00</p>
+      <h1 class="rv" style="--i:1">Good coffee, no waiting around.</h1>
+      <p class="lede rv" style="--i:2">Order at the counter or on your phone, take a number, and collect your coffee when the board calls it. Espresso pulled to order, parathas off the griddle, pastries baked every morning.</p>
+      <div class="hero-cta rv" style="--i:3">
+        <a class="btn btn-accent" href="order.html">Order now</a>
+        <a class="btn btn-ghost" href="track.html">Track my order</a>
+      </div>
+      <p class="hero-note rv" style="--i:4">No account needed. Pay at the counter — cash or JazzCash.</p>
+      <div class="hero-stats rv" style="--i:5">
+        <div class="stat"><b><span class="count" data-count="7">0</span> min</b><span>average order to cup</span></div>
+        <div class="stat"><b><span class="count" data-count="17">0</span></b><span>items on the menu</span></div>
+        <div class="stat"><b><span class="count" data-count="49" data-decimal="1">0</span> / 5</b><span>average rating</span></div>
+      </div>
+    </div>
+    <div class="mockup rv" style="--i:2" aria-hidden="true">
+      <div class="mockup-head"><b>Now at the counter</b><span id="mockup-date">Today</span></div>
+      <div id="mockup-list"></div>
+      <div class="mockup-foot"><span>In the queue: <b id="mockup-queue">0</b></span><span>Ready to collect: <b id="mockup-ready">0</b></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="section alt" id="menu">
+  <div class="wrap">
+    <p class="eyebrow rv">Menu &amp; prices</p>
+    <h2 class="rv" style="--i:1">Straight prices. No surprises at the till.</h2>
+    <p class="lede rv" style="--i:2">Everything is made to order at the counter. See the full menu and order from your phone, or walk in and point at the board.</p>
+    <div class="grid-3" id="menu-grid" style="margin-top: 2rem"></div>
+    <div class="rv" style="--i:2; margin-top: 2rem">
+      <a class="btn btn-accent" href="order.html">See the full menu &amp; order</a>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-band" id="how">
+  <div class="wrap">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="rv" style="--i:1">Three steps, seven minutes.</h2>
+    <div class="grid-3" style="margin-top: 2rem">
+      <div class="card rv"><div class="step-num">1</div><h3>Pick your order</h3><p>Coffee, breakfast, something from the pastry case — add it up and see the total before you pay a rupee.</p></div>
+      <div class="card rv" style="--i:1"><div class="step-num">2</div><h3>Take your number</h3><p>You get an order number like CG-1045. Dine in at the counter or take it away — your choice.</p></div>
+      <div class="card rv" style="--i:2"><div class="step-num">3</div><h3>Collect when called</h3><p>Watch your number on the board or track it here. When it says ready, collect it from the counter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="queue">
+  <div class="wrap center">
+    <p class="eyebrow rv">Live from the counter</p>
+    <h2 class="rv" style="--i:1">How busy is it right now?</h2>
+    <p class="lede rv" style="--i:2"><span id="queue-line">Loading the queue…</span></p>
+    <div class="rv" style="--i:3; margin-top: 1.5rem">
+      <a class="btn btn-accent" href="order.html">Order now</a>
+      <a class="btn btn-ghost" href="counter.html">Staff counter board</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>The Daily Grind Café</h3>
+      <p>MM Alam Road, Gulberg III, Lahore<br>Open daily 08:00–23:00<br>0325-5550100</p>
+    </div>
+    <div>
+      <h3>For the café</h3>
+      <p><a href="counter.html">Counter board (staff)</a><br><a href="manager.html">Manager dashboard</a></p>
+    </div>
+    <div>
+      <h3>Good to know</h3>
+      <p>Cash and JazzCash accepted.<br>Pastries are baked fresh every morning.<br>Takeaway cups and bags are free.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/common.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>
