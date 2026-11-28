@@ -26,27 +26,22 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow rv">Gulberg III, Lahore · Open today 08:00–23:00</p>
-      <h1 class="rv" style="--i:1">Good coffee, no waiting around.</h1>
-      <p class="lede rv" style="--i:2">Order at the counter or on your phone, take a number, and collect your coffee when the board calls it. Espresso pulled to order, parathas off the griddle, pastries baked every morning.</p>
-      <div class="hero-cta rv" style="--i:3">
-        <a class="btn btn-accent" href="order.html">Order now</a>
-        <a class="btn btn-ghost" href="track.html">Track my order</a>
-      </div>
-      <p class="hero-note rv" style="--i:4">No account needed. Pay at the counter — cash or JazzCash.</p>
-      <div class="hero-stats rv" style="--i:5">
-        <div class="stat"><b><span class="count" data-count="7">0</span> min</b><span>average order to cup</span></div>
-        <div class="stat"><b><span class="count" data-count="17">0</span></b><span>items on the menu</span></div>
-        <div class="stat"><b><span class="count" data-count="49" data-decimal="1">0</span> / 5</b><span>average rating</span></div>
-      </div>
+<header class="hero-photo">
+  <img class="hero-img" src="assets/hero.jpg" alt="Inside The Daily Grind Café — the espresso machine, the pastry case and the menu boards on the counter" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow rv">Gulberg III, Lahore · Open today 08:00–23:00</p>
+    <h1 class="rv" style="--i:1">Good coffee, no waiting around.</h1>
+    <p class="lede rv" style="--i:2">Order at the counter or on your phone, take a number, and collect your coffee when the board calls it. Espresso pulled to order, parathas off the griddle, pastries baked every morning.</p>
+    <div class="hero-cta rv" style="--i:3">
+      <a class="btn btn-accent" href="order.html">Order now</a>
+      <a class="btn btn-ghost btn-light" href="track.html">Track my order</a>
     </div>
-    <div class="mockup rv" style="--i:2" aria-hidden="true">
-      <div class="mockup-head"><b>Now at the counter</b><span id="mockup-date">Today</span></div>
-      <div id="mockup-list"></div>
-      <div class="mockup-foot"><span>In the queue: <b id="mockup-queue">0</b></span><span>Ready to collect: <b id="mockup-ready">0</b></span></div>
+    <p class="hero-note rv" style="--i:4">No account needed. Pay at the counter — cash or JazzCash.</p>
+    <div class="hero-stats rv" style="--i:5">
+      <div class="stat"><b><span class="count" data-count="7">7</span> min</b><span>average order to cup</span></div>
+      <div class="stat"><b><span class="count" data-count="17">17</span></b><span>items on the menu</span></div>
+      <div class="stat"><b>from Rs <span class="count" data-count="200">200</span></b><span>cheapest item on the menu</span></div>
     </div>
   </div>
 </header>
@@ -55,10 +50,87 @@
   <div class="wrap">
     <p class="eyebrow rv">Menu &amp; prices</p>
     <h2 class="rv" style="--i:1">Straight prices. No surprises at the till.</h2>
-    <p class="lede rv" style="--i:2">Everything is made to order at the counter. See the full menu and order from your phone, or walk in and point at the board.</p>
-    <div class="grid-3" id="menu-grid" style="margin-top: 2rem"></div>
+    <p class="lede rv" style="--i:2">17 items across three boards — 8 espresso &amp; coffee, 5 breakfast, 4 from the pastry case. Everything is made to order at the counter.</p>
+    <div class="grid-3" style="margin-top: 2rem">
+      <article class="card photo-card rv">
+        <img src="assets/menu-espresso.jpg" alt="Espresso in a small glass cup on a wooden table" loading="lazy">
+        <div class="photo-body">
+          <span class="cat">Espresso &amp; Coffee</span>
+          <div class="row"><h3>Espresso</h3><span class="price">Rs 250</span></div>
+          <p class="meta">Double shot, thick crema, served straight up</p>
+        </div>
+      </article>
+      <article class="card photo-card rv" style="--i:1">
+        <img src="assets/menu-cappuccino.jpg" alt="Cappuccino with heart latte art in a glass mug" loading="lazy">
+        <div class="photo-body">
+          <span class="cat">Espresso &amp; Coffee</span>
+          <div class="row"><h3>Cappuccino</h3><span class="price">Rs 350</span></div>
+          <p class="meta">Espresso, steamed milk and a deep foam cap</p>
+        </div>
+      </article>
+      <article class="card photo-card rv" style="--i:2">
+        <img src="assets/menu-cold-coffee.jpg" alt="Iced coffee with milk over ice in a glass" loading="lazy">
+        <div class="photo-body">
+          <span class="cat">Espresso &amp; Coffee</span>
+          <div class="row"><h3>Cold Coffee</h3><span class="price">Rs 450</span></div>
+          <p class="meta">Chilled espresso blended with milk and ice</p>
+        </div>
+      </article>
+      <article class="card photo-card rv">
+        <img src="assets/menu-mocha.jpg" alt="Mocha with whipped cream in a tall glass mug" loading="lazy">
+        <div class="photo-body">
+          <span class="cat">Espresso &amp; Coffee</span>
+          <div class="row"><h3>Mocha</h3><span class="price">Rs 450</span></div>
+          <p class="meta">Espresso, chocolate and steamed milk</p>
+        </div>
+      </article>
+      <article class="card photo-card rv" style="--i:1">
+        <img src="assets/menu-french-toast.jpg" alt="French toast with honey and strawberries on a plate" loading="lazy">
+        <div class="photo-body">
+          <span class="cat">Breakfast</span>
+          <div class="row"><h3>French Toast</h3><span class="price">Rs 350</span></div>
+          <p class="meta">Egg-dipped brioche, honey and seasonal fruit</p>
+        </div>
+      </article>
+      <article class="card photo-card rv" style="--i:2">
+        <img src="assets/menu-croissant.jpg" alt="Fresh croissants on a tray with coffee" loading="lazy">
+        <div class="photo-body">
+          <span class="cat">Pastry Case</span>
+          <div class="row"><h3>Butter Croissant</h3><span class="price">Rs 300</span></div>
+          <p class="meta">Baked in-house every morning, flaky and warm</p>
+        </div>
+      </article>
+    </div>
     <div class="rv" style="--i:2; margin-top: 2rem">
       <a class="btn btn-accent" href="order.html">See the full menu &amp; order</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <img src="assets/barista.jpg" alt="">
+    <img src="assets/menu-latte.jpg" alt="">
+    <img src="assets/menu-mocha.jpg" alt="">
+    <img src="assets/menu-croissant.jpg" alt="">
+    <img src="assets/hero.jpg" alt="">
+    <img src="assets/barista.jpg" alt="">
+    <img src="assets/menu-latte.jpg" alt="">
+    <img src="assets/menu-mocha.jpg" alt="">
+    <img src="assets/menu-croissant.jpg" alt="">
+    <img src="assets/hero.jpg" alt="">
+  </div>
+</div>
+
+<section class="section story">
+  <div class="wrap story-grid">
+    <img class="story-photo rv" src="assets/menu-latte.jpg" alt="Milk being poured into iced coffee at the counter" loading="lazy">
+    <div>
+      <p class="eyebrow rv">From the counter</p>
+      <h2 class="rv" style="--i:1">Made while you watch.</h2>
+      <p class="lede rv" style="--i:2">There is no back room here. The machine is on the counter, the griddle is behind it, and your order is made in front of you while your number waits on the board.</p>
+      <p class="rv" style="--i:3">Order from your phone before you arrive, or walk in and point at the board. Either way you pay at the counter — cash or JazzCash — and collect when your number is called.</p>
+      <p class="rv" style="--i:4; margin-top: 1.5rem"><a class="btn btn-dark" href="order.html">Order now</a></p>
     </div>
   </div>
 </section>
@@ -83,6 +155,18 @@
     <div class="rv" style="--i:3; margin-top: 1.5rem">
       <a class="btn btn-accent" href="order.html">Order now</a>
       <a class="btn btn-ghost" href="counter.html">Staff counter board</a>
+    </div>
+  </div>
+</section>
+
+<section class="finale">
+  <img class="finale-img" src="assets/barista.jpg" alt="" aria-hidden="true" loading="lazy">
+  <div class="finale-shade" aria-hidden="true"></div>
+  <div class="wrap finale-content">
+    <h2 class="rv">Hungry? Thirsty?<br>Come to the counter.</h2>
+    <p class="rv" style="--i:1">Open daily 08:00–23:00 · MM Alam Road, Gulberg III, Lahore</p>
+    <div class="rv" style="--i:2; margin-top: 1.75rem">
+      <a class="btn btn-accent" href="order.html">Order now</a>
     </div>
   </div>
 </section>

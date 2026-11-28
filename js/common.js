@@ -12,11 +12,15 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 
-  /* Animated counters: easeOutCubic, 1400ms, on first view. */
+  /* Animated counters: easeOutCubic, 1400ms, on first view.
+     data-count holds the true value (7, 17, 220, or a decimal like
+     4.9); the decimals are read off the value itself, so a counter
+     can never render 49.0 for a 4.9 rating again. */
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-count') || '0');
-    var decimals = parseInt(el.getAttribute('data-decimal') || '0', 10);
+    var raw = el.getAttribute('data-count') || '0';
+    var target = parseFloat(raw);
+    var decimals = raw.indexOf('.') === -1 ? 0 : raw.split('.')[1].length;
     if (reduced) { el.textContent = target.toFixed(decimals); return; }
     var start = null, dur = 1400;
     function frame(t) {
