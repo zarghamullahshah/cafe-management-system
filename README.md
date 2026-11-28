@@ -5,7 +5,7 @@ queue, staff roles and a manager dashboard, as a self-contained web
 app. No build step, no dependencies, no account needed — open it and
 order.
 
-**Live demo:** <!-- TODO: add the GitHub Pages URL once Pages is enabled and verified loading — do not link it before then -->
+**Live demo:** https://zarghamullahshah.github.io/cafe-management-system/
 
 ## What works
 
