@@ -26,8 +26,13 @@ order.
   (total, orders, average, best seller, sales by category,
   cancelled); menu editor (add item, edit price, mark sold out);
   sales CSV export for today.
-- **Landing page** (`index.html`) — live counter board mockup in the
-  hero, menu preview, how it works, live queue line.
+- **Landing page** (`index.html`) — full-bleed photo hero of the
+  café interior, six photo menu cards with real prices, a photo
+  marquee, a "made while you watch" story section, how it works,
+  live queue line and a giant-type finale. Every number on the page
+  comes from the menu data (17 items, 8/5/4 across the three boards,
+  cheapest item Rs 200, 7 minutes order to cup) and is pinned by
+  tests.
 - **Persistence** — everything saves to `localStorage` on the device
   (key `daily-grind-v1`), so orders survive a refresh. Cloud sync
   (Neon + Cloudflare Worker, same `app_state` table as the other
@@ -52,13 +57,17 @@ node --test test/logic.test.js
 
 16 tests cover order totals, queue transitions, wait estimates, daily
 sales, best seller, category splits, daily close, PIN roles and
-permissions, menu editing and CSV export.
+permissions, menu editing and CSV export. One more pins the landing
+page's numbers to the menu data, so the stats can never drift from
+the real menu.
 
 ## Structure
 
 ```
 cafe-management-system/
-├── index.html          landing page (live counter mockup, menu, queue line)
+├── index.html          landing page (photo hero, photo menu cards,
+│                       photo marquee, story, queue line, finale)
+├── assets/             local photos (Pexels free stock) + CREDITS.md
 ├── order.html          customer order flow
 ├── track.html          track an order by its CG number
 ├── counter.html        staff board: PIN login, live queue
@@ -90,8 +99,10 @@ Warm cream background, near-black ink, one coffee-brown accent,
 serif display type — a neighbourhood café, not a template. Motion
 follows the playbook in `~/workspace/github-daily/DESIGN_PLAYBOOK.md`:
 24px one-shot reveals, easeOutCubic counters, 160–200ms hover lifts,
-transform/opacity only. The hero visual is a CSS-built miniature of
-the counter board itself — no stock photos.
+transform/opacity only. The hero is a real photograph of a café
+counter (local file in `assets/`, never hotlinked), the menu cards
+carry real food photos, and every stat on the page is a real number
+from the menu data.
 
 ## Business
 

@@ -80,9 +80,10 @@ fully on localStorage and the status pill reads "Local only".
   page scripts only wire the DOM to that logic.
 - `localStorage` is the store; if it is unavailable the seed data is
   used in memory for the session.
-- No binary files in the repo (the push flow accepts UTF-8 text
-  only). The hero visual is a CSS-built miniature of the counter
-  board; no remote photos.
+- Photos live in `assets/` as local files (Pexels free stock, see
+  `assets/CREDITS.md`); nothing is hotlinked. The connector's
+  snapshot push accepts text only, so photos are uploaded through
+  the GitHub web UI, in the same commit series as the landing work.
 - Prices in Pakistani rupees, times in 24-hour format, dates
   `YYYY-MM-DD`.
 - Commit messages read like a human developer wrote them.

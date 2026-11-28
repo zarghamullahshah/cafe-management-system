@@ -197,3 +197,15 @@ test('addDaysStr rolls over month end', () => {
   assert.equal(S.addDaysStr('2026-11-30', 1), '2026-12-01');
   assert.equal(S.addDaysStr('2026-11-27', -1), '2026-11-26');
 });
+
+/* The landing page shows these numbers as stats, so they are pinned
+   here: if the menu changes, the page must change with it. */
+test('landing stats come from the menu data, not thin air', () => {
+  assert.equal(S.MENU.length, 17);
+  const byCat = {};
+  S.MENU.forEach((m) => { byCat[m.category] = (byCat[m.category] || 0) + 1; });
+  assert.deepEqual(byCat, { 'Espresso & Coffee': 8, Breakfast: 5, 'Pastry Case': 4 });
+  assert.equal(Math.min.apply(null, S.MENU.map((m) => m.price)), 200);
+  assert.equal(S.PREP_MIN_PER_ORDER, 7);
+  assert.equal(S.CATEGORIES.length, 3);
+});

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 — 2026-11-29
+
+- Landing rebuilt around real photography: full-bleed café photo
+  hero, six photo menu cards, photo marquee, story section and a
+  giant-type finale — all images local in `assets/`, none hotlinked.
+- Fixed the hero stats: the invented 4.9/5 rating is gone (the
+  counter behind it would have rendered 49.0), replaced with real
+  numbers from the menu data — 7 minutes, 17 items, from Rs 200.
+  The counter now reads its decimals off the value itself.
+- Menu cards are in the HTML now, not rendered by JavaScript, so
+  the page shows the menu with JS disabled too.
+- One new test pins the landing stats to the menu data (17 items,
+  8/5/4 by category, cheapest item Rs 200, 7 minutes). 17 tests,
+  all passing.
+
 ## 1.0.0 — 2026-11-28
 
 - Order flow: menu by category, cart with quantities, dine-in /
