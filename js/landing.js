@@ -1,16 +1,11 @@
 /* The Daily Grind Café — landing page wiring.
    The menu cards and stats are in the HTML itself; this file only
-   wires the live queue line and the light nav over the photo hero. */
+   wires the live queue line. */
 'use strict';
 
 (function () {
   var state = loadState();
   var today = todayStr();
-
-  /* Light nav text while the photo hero fills the screen; common.js
-     swaps it to the solid bar once the page is scrolled. */
-  var nav = document.getElementById('nav');
-  if (nav) nav.classList.add('on-photo');
 
   /* Today's queue line. */
   var line = document.getElementById('queue-line');

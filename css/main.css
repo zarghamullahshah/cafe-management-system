@@ -138,11 +138,10 @@ img { max-width: 100%; display: block; }
 .btn-light { color: #fffaf2; box-shadow: inset 0 0 0 1.5px rgba(255, 250, 242, .65); }
 .btn-light:hover { box-shadow: inset 0 0 0 1.5px #fffaf2; }
 
-/* Light nav text while the photo hero fills the screen. */
-.nav.on-photo:not(.scrolled) .brand { color: #fffaf2; }
-.nav.on-photo:not(.scrolled) .brand span { color: rgba(245, 239, 227, .7); }
-.nav.on-photo:not(.scrolled) .nav-links a:not(.btn) { color: #fffaf2; }
-.nav.on-photo:not(.scrolled) .nav-links a:not(.btn):hover { background: rgba(255, 250, 242, .14); }
+/* The nav sits above the hero in flow, on the cream page
+   background — never over the photograph — so its text stays
+   dark at all times. (An earlier light-text variant assumed the
+   nav overlaid the photo; it ghosted the links.) */
 
 /* ---------- Photo cards ---------- */
 .photo-card { padding: 0; overflow: hidden; }
