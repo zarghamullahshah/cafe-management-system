@@ -25,11 +25,13 @@ order.
   inbox; sales history for the last 7 days; daily close summary
   (total, orders, average, best seller, sales by category,
   cancelled); menu editor (add item, edit price, mark sold out);
+  today's specials (up to three items at a kinder price);
   sales CSV export for today.
 - **Landing page** (`index.html`) — full-bleed photo hero of the
-  café interior, six photo menu cards with real prices, a photo
-  marquee, a "made while you watch" story section, how it works,
-  live queue line and a giant-type finale. Every number on the page
+  café interior, six photo menu cards with real prices, today's
+  specials at a kinder price, a photo marquee, a "made while you
+  watch" story section, how it works, live queue line and a
+  giant-type finale. Every number on the page
   comes from the menu data (17 items, 8/5/4 across the three boards,
   cheapest item Rs 200, 7 minutes order to cup) and is pinned by
   tests.

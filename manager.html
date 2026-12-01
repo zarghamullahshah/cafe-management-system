@@ -123,6 +123,30 @@
           <button type="submit" class="btn btn-accent">Add to the menu</button>
         </form>
       </div>
+
+      <div class="panel" style="margin-top: 18px">
+        <h2 style="font-size: 1.5rem">Today's specials</h2>
+        <p class="muted small">Up to three menu items at a kinder price for today. Guests pay the special price at the counter. A special must be cheaper than its menu price.</p>
+        <div id="specials-list"></div>
+        <form id="add-special-form" style="margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem">
+          <h3 style="font-size: 1.15rem">Add a special</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="special-item">Menu item</label>
+              <select id="special-item"></select>
+            </div>
+            <div class="field">
+              <label for="special-price">Special price (Rs)</label>
+              <input id="special-price" type="number" min="1" step="1" placeholder="e.g. 180">
+            </div>
+          </div>
+          <div class="field">
+            <label for="special-note">Note for the board</label>
+            <input id="special-note" type="text" placeholder="e.g. Morning karak, Rs 40 off" maxlength="120">
+          </div>
+          <button type="submit" class="btn btn-accent">Add special</button>
+        </form>
+      </div>
     </div>
 
   </div>

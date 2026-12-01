@@ -91,6 +91,7 @@
       (catRows ? '<div class="row total"><span>By category</span><span></span></div>' + catRows : '');
 
     renderMenuEditor();
+    renderSpecials();
   }
 
   /* ---- Menu editor ---- */
@@ -141,6 +142,54 @@
     e.target.reset();
     render();
     showToast(name + ' added to the menu.');
+  });
+
+  /* ---- Today's specials ---- */
+
+  function renderSpecials() {
+    var list = document.getElementById('specials-list');
+    var specials = activeSpecials(state);
+    list.innerHTML = specials.length ? specials.map(function (sp) {
+      return '<div class="queue-item"><div><b>' + esc(sp.name) + '</b> ' +
+        '<span class="status collected">Save ' + formatRs(sp.saving) + '</span><br>' +
+        '<span class="muted small">' + esc(sp.category) + ' · ' + esc(sp.note || sp.desc) + '</span></div>' +
+        '<div><span class="price" style="font-family:var(--font-display);font-size:1.15rem">' + formatRs(sp.price) +
+        '</span> <s class="muted">' + formatRs(sp.usual) + '</s> ' +
+        '<button type="button" class="mini-btn" data-remove-special="' + sp.id + '">Remove</button></div></div>';
+    }).join('') : '<p class="muted">No specials today — add one below and it shows on the website at once.</p>';
+    list.querySelectorAll('[data-remove-special]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-remove-special');
+        state.specials = (state.specials || []).filter(function (sp) { return sp.id !== id; });
+        saveState(state);
+        render();
+        showToast('Special removed.');
+      });
+    });
+    var sel = document.getElementById('special-item');
+    var current = activeSpecials(state).map(function (sp) { return sp.itemId; });
+    sel.innerHTML = state.menu.filter(function (m) { return m.available && current.indexOf(m.id) === -1; })
+      .map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + ' — ' + formatRs(m.price) + '</option>'; }).join('');
+  }
+
+  document.getElementById('add-special-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var itemId = document.getElementById('special-item').value;
+    var price = Math.round(Number(document.getElementById('special-price').value));
+    var note = document.getElementById('special-note').value.trim();
+    var item = itemById(state, itemId);
+    if (!item) { showToast('Pick a menu item first.'); return; }
+    if (!isFinite(price) || price <= 0 || price >= item.price) {
+      showToast('A special must cost less than the menu price (' + formatRs(item.price) + ').');
+      return;
+    }
+    var next = (state.specials || []).slice();
+    next.push({ id: 'sp' + Date.now().toString(36), itemId: itemId, price: price, note: note });
+    if (!setSpecials(state, next)) { showToast('At most three specials — remove one first.'); return; }
+    saveState(state);
+    e.target.reset();
+    render();
+    showToast(item.name + ' is today\'s special at ' + formatRs(price) + '.');
   });
 
   /* ---- CSV export ---- */

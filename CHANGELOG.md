@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Today's specials: up to three menu items at a kinder price for the day — seeded with Doodh Patti Chai at Rs 180 (was Rs 220) and the Desi Breakfast at Rs 490 (was Rs 550) — shown on the website and set from the manager dashboard (a special must cost less than its menu price; sold-out items drop off the board on their own). Guests pay the special price at the counter. New pure functions in the store (`activeSpecials`, `setSpecials`), covered by 6 new tests.
+
+
 ## 1.1.0 — 2026-11-29
 
 - Landing rebuilt around real photography: full-bleed café photo

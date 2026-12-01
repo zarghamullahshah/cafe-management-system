@@ -209,3 +209,55 @@ test('landing stats come from the menu data, not thin air', () => {
   assert.equal(S.PREP_MIN_PER_ORDER, 7);
   assert.equal(S.CATEGORIES.length, 3);
 });
+
+test('seeded specials carry their usual price and saving', () => {
+  const st = S.seedState();
+  const sp = S.activeSpecials(st);
+  assert.equal(sp.length, 2);
+  assert.equal(sp[0].name, 'Doodh Patti Chai');
+  assert.equal(sp[0].usual, 220);
+  assert.equal(sp[0].price, 180);
+  assert.equal(sp[0].saving, 40);
+  assert.equal(sp[1].name, 'Desi Breakfast');
+  assert.equal(sp[1].saving, 60);
+});
+
+test('activeSpecials drops a special whose item is sold out', () => {
+  const st = S.seedState();
+  st.menu = S.toggleMenuItem(st.menu, 'm8');
+  const sp = S.activeSpecials(st);
+  assert.equal(sp.length, 1);
+  assert.equal(sp[0].itemId, 'm12');
+});
+
+test('setSpecials replaces the board and ids new specials', () => {
+  const st = S.seedState();
+  assert.equal(S.setSpecials(st, [{ itemId: 'm3', price: 300, note: 'Latte morning' }]), true);
+  const sp = S.activeSpecials(st);
+  assert.equal(sp.length, 1);
+  assert.equal(sp[0].name, 'Café Latte');
+  assert.equal(sp[0].saving, 100);
+  assert.equal(sp[0].id, 'sp1');
+});
+
+test('setSpecials rejects more than three specials', () => {
+  const st = S.seedState();
+  const four = ['m1', 'm2', 'm3', 'm4'].map((id) => ({ itemId: id, price: 100 }));
+  assert.equal(S.setSpecials(st, four), false);
+  assert.equal(S.activeSpecials(st).length, 2); // unchanged
+});
+
+test('setSpecials rejects a price at or above the menu price', () => {
+  const st = S.seedState();
+  assert.equal(S.setSpecials(st, [{ itemId: 'm1', price: 250 }]), false);
+  assert.equal(S.setSpecials(st, [{ itemId: 'm1', price: 300 }]), false);
+  assert.equal(S.setSpecials(st, [{ itemId: 'm1', price: 0 }]), false);
+  assert.equal(S.setSpecials(st, [{ itemId: 'nope', price: 100 }]), false);
+  assert.equal(S.activeSpecials(st).length, 2); // unchanged
+});
+
+test('setSpecials with an empty list clears the board', () => {
+  const st = S.seedState();
+  assert.equal(S.setSpecials(st, []), true);
+  assert.deepEqual(S.activeSpecials(st), []);
+});
