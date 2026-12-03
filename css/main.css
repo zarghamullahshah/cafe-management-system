@@ -85,6 +85,13 @@ img { max-width: 100%; display: block; }
 }
 .brand b { font-family: var(--font-display); font-size: 1.15rem; }
 .brand span { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* The generic .brand span rule above would shrink the logo mark too
+   (it outranks .brand-mark), so the mark restates its own sizing. */
+.brand .brand-mark {
+  display: grid; place-items: center;
+  font-size: 1.25rem; font-weight: 700; letter-spacing: 0; text-transform: none;
+  color: var(--dark-ink);
+}
 .nav-links { display: flex; gap: 4px; align-items: center; }
 .nav-links a:not(.btn) {
   text-decoration: none; color: var(--ink); font-size: .95rem;
@@ -132,6 +139,10 @@ img { max-width: 100%; display: block; }
 .hero-note { font-size: .9rem; color: rgba(245, 239, 227, .75); }
 .hero-stats { display: flex; gap: 2.25rem; margin-top: 2.25rem; flex-wrap: wrap; }
 .hero-stats .stat b { color: #fffaf2; }
+/* Hero numbers in the body face: Georgia's old-style figures render
+   visibly smaller than the words next to them, so the whole stat line
+   uses the sans face with lining figures. */
+.hero-stats .stat b { font-family: var(--font-body); font-weight: 700; }
 .hero-stats .stat span { color: rgba(245, 239, 227, .75); }
 .stat b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1; }
 .stat span { font-size: .85rem; color: var(--muted); }

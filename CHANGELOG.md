@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed the logo mark: the brand text rule was shrinking the "D" to a sliver at the left edge of its tile — the mark now keeps its own size and centring on every page.
+- Fixed the hero stats: the numbers rendered visibly smaller than the words beside them (Georgia's old-style figures), so the stat line now uses the sans face with lining figures.
 - Today's specials: up to three menu items at a kinder price for the day — seeded with Doodh Patti Chai at Rs 180 (was Rs 220) and the Desi Breakfast at Rs 490 (was Rs 550) — shown on the website and set from the manager dashboard (a special must cost less than its menu price; sold-out items drop off the board on their own). Guests pay the special price at the counter. New pure functions in the store (`activeSpecials`, `setSpecials`), covered by 6 new tests.
 
 
