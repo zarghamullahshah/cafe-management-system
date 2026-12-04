@@ -91,17 +91,73 @@ test('sales by category splits revenue correctly', () => {
   assert.equal(byCat['Pastry Case'].qty, 2);
 });
 
-test('wait estimate counts orders ahead at 7 minutes each', () => {
+test('wait estimate counts orders ahead plus its own prep cycle', () => {
   const orders = [
     order('CG-1001', '2026-11-27', 'preparing', [['m3', 1]], 20),
     order('CG-1002', '2026-11-27', 'new', [['m2', 1]], 10),
     order('CG-1003', '2026-11-27', 'ready', [['m3', 1]], 5),   // ready: not ahead
     order('CG-1004', '2026-11-27', 'collected', [['m3', 1]], 30), // done: not ahead
   ];
-  assert.equal(S.orderWaitMinutes(orders, 'CG-1002'), 7); // one ahead
-  assert.equal(S.orderWaitMinutes(orders, 'CG-1001'), 0); // first in line
+  assert.equal(S.orderWaitMinutes(orders, 'CG-1002'), 14); // one ahead + its own 7
+  assert.equal(S.orderWaitMinutes(orders, 'CG-1001'), 7); // first in line: just its own prep
   assert.equal(S.orderWaitMinutes(orders, 'CG-1003'), 0); // ready: no wait
   assert.equal(S.orderWaitMinutes(orders, 'CG-9999'), 0); // unknown ref
+});
+
+test('queue wait is the single wait number for a new order', () => {
+  const orders = [
+    order('CG-1001', '2026-11-27', 'preparing', [['m3', 1]], 20),
+    order('CG-1002', '2026-11-27', 'new', [['m2', 1]], 10),
+    order('CG-1003', '2026-11-27', 'ready', [['m3', 1]], 5),   // ready: not waiting
+    order('CG-1004', '2026-11-27', 'collected', [['m3', 1]], 30),
+    order('CG-1005', '2026-11-28', 'new', [['m3', 1]], 10),    // other day: ignored
+  ];
+  assert.equal(S.waitingOrders(orders, '2026-11-27').length, 2);
+  assert.equal(S.queueWaitMinutes(orders, '2026-11-27'), 21); // 2 waiting + own cycle
+  assert.equal(S.queueWaitMinutes(orders, '2026-11-28'), 14); // 1 waiting + own cycle
+  assert.equal(S.queueWaitMinutes(orders, '2026-11-29'), 7); // empty queue: one cycle
+  // A fresh order placed into the 27th queue waits exactly the queue number.
+  const fresh = order('CG-1006', '2026-11-27', 'new', [['m3', 1]], 0);
+  assert.equal(S.orderWaitMinutes(orders.concat([fresh]), 'CG-1006'), 21);
+});
+
+test('cheapest price is the lowest price a guest can pay today', () => {
+  const st = S.seedState();
+  assert.equal(Math.min.apply(null, S.MENU.map((m) => m.price)), 200); // Aloo Paratha
+  assert.equal(S.cheapestPrice(st), 180); // the chai special undercuts the menu
+  assert.equal(S.setSpecials(st, []), true);
+  assert.equal(S.cheapestPrice(st), 200); // no specials: the menu minimum
+});
+
+test('phone numbers normalise to 03XX-XXXXXXX and validate loosely', () => {
+  assert.equal(S.normalizePhone('0301-5550101'), '0301-5550101');
+  assert.equal(S.normalizePhone('03015550101'), '0301-5550101');
+  assert.equal(S.normalizePhone('0301 555 0101'), '0301-5550101');
+  assert.equal(S.normalizePhone('3015550101'), '0301-5550101');
+  assert.equal(S.normalizePhone('+92 301 5550101'), '0301-5550101');
+  assert.equal(S.normalizePhone('923015550101'), '0301-5550101');
+  assert.equal(S.normalizePhone(''), null);
+  assert.equal(S.normalizePhone('5550101'), null); // too short
+  assert.equal(S.normalizePhone('042-35751234'), null); // landline, not a mobile
+  assert.equal(S.normalizePhone('0301-555010'), null); // 10 digits
+  assert.equal(S.isValidPhone('0301-5550101'), true);
+  assert.equal(S.isValidPhone('hello'), false);
+});
+
+test('orders look up by phone, newest first, and seed orders carry one', () => {
+  const st = S.seedState();
+  assert.ok(st.orders.every((o) => S.isValidPhone(o.phone)));
+  const phones = new Set(st.orders.map((o) => o.phone));
+  assert.equal(phones.size, st.orders.length);
+  const found = S.orderByPhone(st, '03015550105');
+  assert.equal(found.ref, 'CG-1045');
+  assert.equal(S.orderByPhone(st, '0301-5550199'), null);
+  assert.deepEqual(S.ordersByPhone(st, '0301-5550199'), []);
+  // A second order on the same phone comes first.
+  const again = Object.assign({}, st.orders[4], { ref: 'CG-1047', createdAt: st.orders[4].createdAt + 60000 });
+  const list = S.ordersByPhone({ orders: st.orders.concat([again]) }, '0301-5550105');
+  assert.equal(list.length, 2);
+  assert.equal(list[0].ref, 'CG-1047');
 });
 
 test('daily close sums the day: total, orders, average, best, cancelled', () => {
@@ -161,20 +217,21 @@ test('menu editor adds, edits price and toggles availability', () => {
 
 test('CSV export quotes commas and quotes, one row per order', () => {
   const orders = [
-    { ref: 'CG-1001', date: '2026-11-27', time: '09:05', name: 'Ayesha, "The Regular"', type: 'counter',
+    { ref: 'CG-1001', date: '2026-11-27', time: '09:05', name: 'Ayesha, "The Regular"', phone: '0301-5550101', type: 'counter',
       items: [{ name: 'Café Latte', price: 400, qty: 2 }], total: 800, status: 'collected' },
-    { ref: 'CG-1002', date: '2026-11-27', time: '09:20', name: 'Bilal Ahmed', type: 'takeaway',
+    { ref: 'CG-1002', date: '2026-11-27', time: '09:20', name: 'Bilal Ahmed', phone: '', type: 'takeaway',
       items: [{ name: 'Espresso', price: 250, qty: 1 }], total: 250, status: 'new' },
   ];
   const csv = S.ordersToCsv(orders);
   const lines = csv.trim().split('\n');
   assert.equal(lines.length, 3);
-  assert.equal(lines[0], 'Order,Date,Time,Customer,Type,Items,Total (Rs),Status');
+  assert.equal(lines[0], 'Order,Date,Time,Customer,Phone,Type,Items,Total (Rs),Status');
   assert.ok(lines[1].includes('"Ayesha, ""The Regular"""'));
+  assert.ok(lines[1].includes('0301-5550101'));
   assert.ok(lines[1].includes('2x Café Latte'));
   assert.ok(lines[1].endsWith('collected'));
-  assert.ok(lines[2].startsWith('CG-1002,2026-11-27,09:20,Bilal Ahmed,takeaway,1x Espresso,250,new'));
-  assert.equal(S.ordersToCsv([]).trim(), 'Order,Date,Time,Customer,Type,Items,Total (Rs),Status');
+  assert.ok(lines[2].startsWith('CG-1002,2026-11-27,09:20,Bilal Ahmed,,takeaway,1x Espresso,250,new'));
+  assert.equal(S.ordersToCsv([]).trim(), 'Order,Date,Time,Customer,Phone,Type,Items,Total (Rs),Status');
 });
 
 test('seed state is consistent: menu priced, orders flow clean', () => {

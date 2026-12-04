@@ -24,6 +24,26 @@ sources are listed so the café can check the licence.
   https://www.pexels.com/photo/close-up-french-toast-with-strawberries-on-the-side-11577595/
 - `menu-croissant.jpg` — fresh croissants on a tray with coffee.
   https://www.pexels.com/photo/cozy-breakfast-with-croissants-and-coffee-28936961/
+- `menu-americano.jpg` — americano in a white ceramic cup.
+  Pexels photo 34676488.
+- `menu-hot-chocolate.jpg` — hot cocoa with marshmallows in a ceramic mug.
+  Pexels photo 6119130.
+- `menu-chai.jpg` — amber chai in a white cup, teapot behind.
+  Pexels photo 17473023.
+- `menu-paratha.jpg` — aloo paratha with accompaniments, from above.
+  Pexels photo 38022753.
+- `menu-omelette.jpg` — rolled omelette with tomato and sauce.
+  Pexels photo 15076696.
+- `menu-desi-breakfast.jpg` — parathas with dipping sauces on a woven mat.
+  Pexels photo 9609857.
+- `menu-sandwich.jpg` — crispy chicken sandwich on a wooden board.
+  Pexels photo 5474640.
+- `menu-brownie.jpg` — chocolate brownies, one in focus.
+  Pexels photo 9109725.
+- `menu-banana-bread.jpg` — banana bread loaf with slices, on slate.
+  Pexels photo 6803031.
+- `menu-muffin.jpg` — chocolate muffins on a dark baking tray.
+  Pexels photo 4792400.
 
 These are stock photos of cafés and coffee, not photographs of The
 Daily Grind itself.

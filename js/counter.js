@@ -77,6 +77,7 @@
     document.getElementById('q-ready').textContent =
       todays.filter(function (o) { return o.status === 'ready'; }).length;
     document.getElementById('q-sales').textContent = formatRs(daySales(state.orders, today));
+    document.getElementById('q-wait').textContent = '~' + queueWaitMinutes(state.orders, today) + ' min';
 
     var list = document.getElementById('queue-list');
     if (!active.length) {
@@ -90,7 +91,8 @@
         var cancelBtn = '<button type="button" class="mini-btn" data-cancel="' + o.id + '">Cancel</button>';
         return '<div class="queue-item"><div><span class="order-ref">' + o.ref + '</span> ' +
           '<span class="status ' + o.status + '">' + o.status + '</span><br>' +
-          '<span class="muted small">' + esc(o.name) + ' · ' + (o.type === 'takeaway' ? 'Takeaway' : 'Dine-in') +
+          '<span class="muted small">' + esc(o.name) + (o.phone ? ' · ' + esc(o.phone) : '') +
+          ' · ' + (o.type === 'takeaway' ? 'Takeaway' : 'Dine-in') +
           ' · ' + o.time + ' · ' + o.items.map(function (l) { return l.qty + '× ' + esc(l.name); }).join(', ') +
           ' — <b>' + formatRs(o.total) + '</b></span></div>' +
           '<div>' + action + cancelBtn + '</div></div>';

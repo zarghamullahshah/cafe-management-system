@@ -78,26 +78,30 @@ img { max-width: 100%; display: block; }
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.brand-mark {
-  width: 38px; height: 38px; border-radius: 10px; background: var(--dark);
-  color: var(--dark-ink); display: grid; place-items: center;
-  font-family: var(--font-display); font-size: 1.25rem; font-weight: 700;
+/* The logo is a real image (assets/logo.svg), not a letter tile:
+   an <img> is not a <span>, so the generic .brand span rule below
+   cannot shrink it the way it shrank the old "D" tile. */
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 10px; flex: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
 }
 .brand b { font-family: var(--font-display); font-size: 1.15rem; }
 .brand span { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-/* The generic .brand span rule above would shrink the logo mark too
-   (it outranks .brand-mark), so the mark restates its own sizing. */
-.brand .brand-mark {
-  display: grid; place-items: center;
-  font-size: 1.25rem; font-weight: 700; letter-spacing: 0; text-transform: none;
-  color: var(--dark-ink);
-}
 .nav-links { display: flex; gap: 4px; align-items: center; }
 .nav-links a:not(.btn) {
   text-decoration: none; color: var(--ink); font-size: .95rem;
   padding: 8px 12px; border-radius: 999px;
 }
 .nav-links a:not(.btn):hover { background: var(--surface-warm); }
+
+/* ---------- Inline SVG icons ---------- */
+/* One set, 24px viewBox, fill currentColor: the icon inherits the
+   colour of the text beside it. Icons sit as siblings of any span
+   JS rewrites, so a textContent update can never wipe them. */
+.ic { width: 1em; height: 1em; fill: currentColor; vertical-align: -.14em; margin-right: .35em; flex: none; }
+.ic-stroke { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Icons inside the big hero stat numbers stay small beside them. */
+.hero-stats .stat b .ic { font-size: 1.15rem; vertical-align: -.1em; margin-right: .3em; }
 
 /* ---------- Buttons ---------- */
 .btn {

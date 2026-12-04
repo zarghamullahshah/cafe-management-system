@@ -14,12 +14,12 @@
 <nav class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark">D</span>
+      <img class="brand-logo" src="assets/logo.svg" alt="The Daily Grind Café logo">
       <span><b>The Daily Grind</b><span>Café · Gulberg III, Lahore</span></span>
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="order.html">Order now</a>
+      <a href="order.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>Order now</a>
     </div>
   </div>
 </nav>
@@ -28,14 +28,14 @@
   <div class="wrap" style="max-width: 720px">
     <p class="eyebrow rv">Track my order</p>
     <h1 class="rv" style="--i:1; font-size: clamp(2rem, 4.5vw, 3rem)">Where is my coffee?</h1>
-    <p class="lede rv" style="--i:2">Type your order number — it is on your receipt and looks like CG-1045 — and see exactly where it is.</p>
+    <p class="lede rv" style="--i:2">Type your order number — it is on your receipt and looks like CG-1045 — or the phone number you ordered with, and see exactly where it is.</p>
 
     <form id="track-form" class="panel rv" style="--i:3; margin-top: 2rem">
       <div class="field" style="margin-bottom: 0">
-        <label for="track-ref">Order number</label>
+        <label for="track-ref">Order number or phone number</label>
         <div style="display: flex; gap: 10px">
-          <input id="track-ref" type="text" placeholder="CG-1045" autocomplete="off" style="text-transform: uppercase">
-          <button type="submit" class="btn btn-accent" style="flex-shrink: 0">Track</button>
+          <input id="track-ref" type="text" placeholder="CG-1045 or 0301-5550101" autocomplete="off">
+          <button type="submit" class="btn btn-accent" style="flex-shrink: 0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Track</button>
         </div>
       </div>
     </form>
@@ -47,14 +47,15 @@
         <div>
           <span class="order-ref" id="t-ref">CG-0000</span>
           <span class="status new" id="t-status">new</span>
-          <p class="muted" style="margin: .5rem 0 0"><span id="t-name"></span> · <span id="t-type"></span></p>
+          <p class="muted" style="margin: .5rem 0 0"><span id="t-name"></span> · <span id="t-type"></span><br><span id="t-phone"></span></p>
         </div>
         <div style="text-align: right">
           <div style="font-family: var(--font-display); font-size: 1.5rem" id="t-total">Rs 0</div>
           <div class="small muted" id="t-items"></div>
         </div>
       </div>
-      <p style="margin-top: 1rem"><b id="t-wait"></b></p>
+      <p style="margin-top: 1rem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg><b id="t-wait"></b></p>
+      <div id="t-others"></div>
       <ol class="timeline" id="t-timeline" style="margin-top: 1rem"></ol>
     </div>
   </div>
@@ -64,7 +65,7 @@
   <div class="wrap">
     <div>
       <h3>The Daily Grind Café</h3>
-      <p>MM Alam Road, Gulberg III, Lahore<br>Open daily 08:00–23:00<br>0325-5550100</p>
+      <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>MM Alam Road, Gulberg III, Lahore<br>Open daily 08:00–23:00<br><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+923255550100">0325-5550100</a></p>
     </div>
     <div>
       <h3>For the café</h3>

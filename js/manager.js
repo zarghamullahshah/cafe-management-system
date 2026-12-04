@@ -57,11 +57,11 @@
       .slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
     var inbox = document.getElementById('orders-body');
     inbox.innerHTML = todays.length ? todays.map(function (o) {
-      return '<tr><td><b>' + o.ref + '</b></td><td>' + esc(o.name) + '</td><td>' + o.time +
+      return '<tr><td><b>' + o.ref + '</b></td><td>' + esc(o.name) + '</td><td>' + esc(o.phone || '—') + '</td><td>' + o.time +
         '</td><td>' + (o.type === 'takeaway' ? 'Takeaway' : 'Dine-in') +
         '</td><td>' + o.items.map(function (l) { return l.qty + '× ' + esc(l.name); }).join(', ') +
         '</td><td>' + formatRs(o.total) + '</td><td><span class="status ' + o.status + '">' + o.status + '</span></td></tr>';
-    }).join('') : '<tr><td colspan="7" class="muted">No orders yet today.</td></tr>';
+    }).join('') : '<tr><td colspan="8" class="muted">No orders yet today.</td></tr>';
 
     /* Sales history: last 7 days, newest first. */
     var hist = document.getElementById('history-body');

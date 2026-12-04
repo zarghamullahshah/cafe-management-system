@@ -14,12 +14,12 @@
 <nav class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark">D</span>
+      <img class="brand-logo" src="assets/logo.svg" alt="The Daily Grind Café logo">
       <span><b>The Daily Grind</b><span>Café · Gulberg III, Lahore</span></span>
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="track.html">Track my order</a>
+      <a href="track.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>Track my order</a>
     </div>
   </div>
 </nav>
@@ -38,7 +38,7 @@
 
       <div class="panel" style="position: sticky; top: 90px">
         <form id="order-form">
-          <h2 style="font-size: 1.5rem">Your order</h2>
+          <h2 style="font-size: 1.5rem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>Your order</h2>
           <div id="cart-empty" class="muted">Nothing yet — add something from the menu.</div>
           <div class="summary" id="cart-summary" style="margin-top: .75rem">
             <div id="cart-lines"></div>
@@ -51,6 +51,12 @@
           </div>
 
           <div class="field">
+            <label for="cust-phone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Your mobile number</label>
+            <input id="cust-phone" type="tel" inputmode="tel" placeholder="03XX-XXXXXXX" autocomplete="tel" maxlength="12">
+            <p class="hint">Needed to track your order — type it on the Track page later.</p>
+          </div>
+
+          <div class="field">
             <label>How are you having it?</label>
             <div class="radio-row">
               <button type="button" class="radio-chip on" data-type="counter">Dine-in at the counter</button>
@@ -58,7 +64,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-accent" id="place-order" disabled style="width: 100%; justify-content: center">Place order</button>
+          <button type="submit" class="btn btn-accent" id="place-order" disabled style="width: 100%; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Place order</button>
           <p class="small muted" style="margin-top: .75rem">Pay at the counter when you collect. Your order number appears right after you place the order.</p>
         </form>
 
@@ -66,6 +72,7 @@
           <p class="eyebrow" style="margin-bottom: .25rem">Order placed</p>
           <p>Your order number is <b id="done-ref">CG-0000</b></p>
           <p class="small">Total <b id="done-total">Rs 0</b> — pay at the counter.<br><span id="done-wait"></span></p>
+          <p class="small" id="done-phone"></p>
           <p style="margin-top: 1rem">
             <a class="btn btn-dark btn-sm" id="track-link" href="track.html">Track my order</a>
             <a class="btn btn-ghost btn-sm" href="order.html">Order something else</a>
@@ -80,7 +87,7 @@
   <div class="wrap">
     <div>
       <h3>The Daily Grind Café</h3>
-      <p>MM Alam Road, Gulberg III, Lahore<br>Open daily 08:00–23:00<br>0325-5550100</p>
+      <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>MM Alam Road, Gulberg III, Lahore<br>Open daily 08:00–23:00<br><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+923255550100">0325-5550100</a></p>
     </div>
     <div>
       <h3>For the café</h3>

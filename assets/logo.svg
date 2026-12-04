@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Daily Grind Café logo">
+  <rect width="64" height="64" rx="14" fill="#241a12"/>
+  <g fill="none" stroke="#e8b878" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 26h24v4c0 8-5 13-12 13s-12-5-12-13z"/>
+    <path d="M42 29c6 0 6 8 0 8"/>
+    <path d="M16 49h32"/>
+    <path d="M26 21c-2.5-2.5 2.5-4 0-7"/>
+    <path d="M34 21c-2.5-2.5 2.5-4 0-7"/>
+  </g>
+</svg>

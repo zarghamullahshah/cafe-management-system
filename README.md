@@ -11,11 +11,14 @@ order.
 
 - **Order** (`order.html`) — browse the menu by category (espresso
   drinks, breakfast, pastry case), build a cart, pick dine-in at the
-  counter or takeaway, and get an order number (e.g. `CG-1045`) with
-  an estimated wait. Pay at the counter — cash or JazzCash.
-- **Track my order** (`track.html`) — type an order number and see
-  where it is: received → being prepared → ready to collect →
-  collected, with a live wait estimate.
+  counter or takeaway, add your name and mobile number, and get an
+  order number (e.g. `CG-1045`) with an estimated wait. Pay at the
+  counter — cash or JazzCash. Every menu item carries a photo.
+- **Track my order** (`track.html`) — type an order number or the
+  phone number you ordered with and see where it is: received →
+  being prepared → ready to collect → collected, with a live wait
+  estimate. A phone lookup shows your latest order plus your other
+  orders on that number.
 - **Counter board** (`counter.html`, staff) — PIN sign-in (Manager
   4821, Barista 7315, Cashier 9056), live queue with one-tap status
   moves new → preparing → ready → collected, cancel, today's sales
@@ -29,12 +32,12 @@ order.
   sales CSV export for today.
 - **Landing page** (`index.html`) — full-bleed photo hero of the
   café interior, six photo menu cards with real prices, today's
-  specials at a kinder price, a photo marquee, a "made while you
-  watch" story section, how it works, live queue line and a
-  giant-type finale. Every number on the page
-  comes from the menu data (17 items, 8/5/4 across the three boards,
-  cheapest item Rs 200, 7 minutes order to cup) and is pinned by
-  tests.
+  specials with photos at a kinder price, a photo marquee, a "made
+  while you watch" story section, how it works, live queue line and
+  a giant-type finale. Every number on the page comes from the menu
+  data and the live queue (17 items, 8/5/4 across the three boards,
+  cheapest item from Rs 180 with today's specials, wait from order
+  to cup computed from the orders ahead) and is pinned by tests.
 - **Persistence** — everything saves to `localStorage` on the device
   (key `daily-grind-v1`), so orders survive a refresh. Cloud sync
   (Neon + Cloudflare Worker, same `app_state` table as the other
@@ -57,11 +60,12 @@ python3 -m http.server 8000
 node --test test/logic.test.js
 ```
 
-16 tests cover order totals, queue transitions, wait estimates, daily
+27 tests cover order totals, queue transitions, wait estimates, daily
 sales, best seller, category splits, daily close, PIN roles and
-permissions, menu editing and CSV export. One more pins the landing
-page's numbers to the menu data, so the stats can never drift from
-the real menu.
+permissions, menu editing and CSV export, plus phone validation and
+lookup, the single wait number and the cheapest price. One more pins
+the landing page's numbers to the menu data, so the stats can never
+drift from the real menu.
 
 ## Structure
 
@@ -70,8 +74,8 @@ cafe-management-system/
 ├── index.html          landing page (photo hero, photo menu cards,
 │                       photo marquee, story, queue line, finale)
 ├── assets/             local photos (Pexels free stock) + CREDITS.md
-├── order.html          customer order flow
-├── track.html          track an order by its CG number
+├── order.html          customer order flow (menu photos, phone number)
+├── track.html          track an order by its CG number or phone number
 ├── counter.html        staff board: PIN login, live queue
 ├── manager.html        manager dashboard: sales, menu editor, CSV, daily close
 ├── css/

@@ -4,9 +4,9 @@
 
 ```js
 {
-  menu: [{ id, name, category, price /* Rs */, desc, available }],
+  menu: [{ id, name, category, price /* Rs */, desc, available, photo }],
   orders: [{
-    id, ref /* CG-#### */, name, phone, type /* counter | takeaway */,
+    id, ref /* CG-#### */, name, phone /* 03XX-XXXXXXX */, type /* counter | takeaway */,
     items: [{ itemId, name, price, qty }],
     total /* Rs */, date /* YYYY-MM-DD */, time /* HH:MM */,
     status, createdAt /* ms epoch */
@@ -28,24 +28,40 @@ Menu `category`: `Espresso & Coffee` | `Breakfast` | `Pastry Case`.
 - Queue flow is one step at a time: new → preparing → ready →
   collected. There is no step back; a wrong move is fixed by
   cancelling and re-taking the order.
-- Wait estimate: orders still ahead in the queue (new or preparing,
-  placed earlier) × 7 minutes average prep per order. A ready or
-  collected order waits 0 minutes.
+- Wait estimate — one number, one function. `queueWaitMinutes(orders,
+  date)` is the wait for a new order joining the back of today's
+  queue: the orders still being made (new or preparing) plus the
+  order's own prep cycle, at 7 minutes a cycle. Every surface that
+  prints a wait (hero stat, queue line, order confirmation, track
+  page, counter board) uses it, so they can never disagree. A ready
+  or collected order waits 0 minutes. `orderWaitMinutes` is the same
+  rule for one order: orders ahead of it on the same date, plus its
+  own cycle.
+- Phone tracking: the order form requires a Pakistani mobile, stored
+  normalised as `03XX-XXXXXXX` (`normalizePhone` accepts the dashed,
+  plain, 10-digit and +92 forms). The Track page accepts an order
+  number or a phone number; a phone lookup returns the latest order
+  on that number, newest first (`ordersByPhone` / `orderByPhone`).
+- Cheapest price: `cheapestPrice(state)` is the lowest price a guest
+  can pay today — cheapest available menu item, or an active special
+  if that is cheaper. The hero "from Rs" stat reads it live.
 - Daily sales = sum of totals of non-cancelled orders for that date.
   Average bill = sales ÷ order count (0 when there are no orders).
   Best seller = the item with the most units sold that day.
 - Daily close = total, order count, average bill, best seller, sales
   split by category, and the cancelled count for the date.
-- CSV export: one row per order — ref, date, time, customer, type,
-  items (`2x Café Latte; 1x Butter Croissant`), total, status. Fields
-  containing commas, quotes or newlines are quoted per RFC 4180.
+- CSV export: one row per order — ref, date, time, customer, phone,
+  type, items (`2x Café Latte; 1x Butter Croissant`), total, status.
+  Fields containing commas, quotes or newlines are quoted per
+  RFC 4180.
 - Order references are `CG-` + 4 random digits, unique against all
   existing orders.
 
 ## Roles and flows
 
 - **Guest** (index, order, track): browse the menu → cart → name +
-  dine-in/takeaway → order number → track by number. No account.
+  mobile number + dine-in/takeaway → order number → track by number
+  or phone. No account.
 - **Barista / Cashier** (counter): PIN sign-in → live queue → move
   orders along the status flow, cancel, watch today's sales. The
   board refreshes itself every 5 seconds so a guest order placed on
