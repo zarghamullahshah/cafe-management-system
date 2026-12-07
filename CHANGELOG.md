@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Phone nav no longer dead-ends (2026-12-07): the ≤860px rule hides
+  every nav link that is not a button, so the order, track, counter
+  and manager pages showed only the brand on a phone. Each now keeps
+  one pill — the next step from that page (Track my order, Order
+  now, Take an order, Counter board), the same pill style the landing
+  already uses. Pinned by a test that reads every page's nav.
 - Order page works on a phone now: the menu grid carried an inline
   `grid-template-columns: 1fr 1fr` that beat the ≤560px media query,
   so cards were ~160px wide with tiny "Add to order" buttons. The

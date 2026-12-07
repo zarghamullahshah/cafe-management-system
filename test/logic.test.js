@@ -401,3 +401,25 @@ test('order page is single-column on phones: no inline grid, layout stacks', () 
   assert.ok(narrow && narrow[1].includes('.grid-2'), '560px rule does not cover .grid-2');
   assert.ok(narrow[1].includes('grid-template-columns: 1fr'), 'menu grid does not collapse to one column at 560px');
 });
+
+/* The ≤860px rule hides every .nav-links a that is not a .btn, so the
+   order, track, counter and manager pages were brand-only on a phone.
+   Each now keeps one pill: the next step from that page — Track my
+   order from the order page, Order now from the track page, Take an
+   order from the counter, Counter board from the manager page. The
+   landing already had its Order now pill. */
+test('every page nav keeps one pill link visible on phones', () => {
+  const pills = {
+    'index.html': 'order.html',
+    'order.html': 'track.html',
+    'track.html': 'order.html',
+    'counter.html': 'order.html',
+    'manager.html': 'counter.html'
+  };
+  Object.entries(pills).forEach(([page, href]) => {
+    const html = repoFile(page);
+    const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
+    assert.ok(new RegExp('class="[^"]*\\bbtn\\b[^"]*" href="' + href + '"').test(nav),
+      page + ' nav has no pill link to ' + href + ' for phones');
+  });
+});
