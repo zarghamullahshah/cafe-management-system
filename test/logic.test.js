@@ -381,3 +381,23 @@ test('page scripts render photos: order menu, landing and manager specials', () 
   assert.ok(indexHtml.includes('assets/menu-chai.jpg'), 'landing fallback lacks the chai photo');
   assert.ok(indexHtml.includes('assets/menu-desi-breakfast.jpg'), 'landing fallback lacks the desi breakfast photo');
 });
+
+/* The order page must work on a phone: the menu grid used to carry
+   an inline `grid-template-columns: 1fr 1fr` that beat the ≤560px
+   media query, so cards were ~160px wide with tiny buttons. The grid
+   now takes its columns from CSS, and the order panel stacks below
+   the menu at tablet widths and under. */
+test('order page is single-column on phones: no inline grid, layout stacks', () => {
+  const order = repoFile('order.html');
+  const menuGrid = order.match(/<div[^>]*id="menu-grid"[^>]*>/);
+  assert.ok(menuGrid, 'menu-grid element missing');
+  assert.ok(!menuGrid[0].includes('grid-template-columns'), 'menu-grid still carries an inline grid-template-columns');
+  assert.ok(order.includes('class="grid-2 order-layout"'), 'order layout lacks its own class');
+  const css = repoFile('css/main.css');
+  const wide = css.match(/@media \(max-width: 860px\) \{([\s\S]*?)\n\}/);
+  assert.ok(wide && wide[1].includes('.order-layout'), 'order layout does not stack at 860px');
+  assert.ok(wide[1].includes('grid-template-columns: 1fr'), 'order layout stacking rule missing');
+  const narrow = css.match(/@media \(max-width: 560px\) \{([\s\S]*?)\n\}/);
+  assert.ok(narrow && narrow[1].includes('.grid-2'), '560px rule does not cover .grid-2');
+  assert.ok(narrow[1].includes('grid-template-columns: 1fr'), 'menu grid does not collapse to one column at 560px');
+});

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Order page works on a phone now: the menu grid carried an inline
+  `grid-template-columns: 1fr 1fr` that beat the ≤560px media query,
+  so cards were ~160px wide with tiny "Add to order" buttons. The
+  inline style is gone — the grid takes its columns from CSS, so at
+  phone width it is a single column of full-width photo cards — and
+  the order panel stacks below the menu at tablet widths and under.
+  Pinned by a test that reads the page and the stylesheet.
 - Staff PINs are no longer printed on the sign-in screens: the role
   PIN grid on the counter board and the PIN hint on the manager
   sign-in are gone, replaced by a note pointing at the README, which

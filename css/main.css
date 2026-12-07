@@ -387,6 +387,7 @@ footer a:hover { color: var(--dark-ink); }
   .story-grid { grid-template-columns: 1fr; }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .kpis { grid-template-columns: repeat(2, 1fr); }
+  .order-layout { grid-template-columns: 1fr; }
   .nav-links a:not(.btn) { display: none; }
 }
 @media (max-width: 560px) {
