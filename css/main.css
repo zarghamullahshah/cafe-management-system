@@ -308,6 +308,8 @@ th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color:
   padding: 13px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
 }
 .queue-item:last-child { border-bottom: 0; }
+.queue-item .qi-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.queue-item .thumb { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; }
 .order-ref {
   font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
 }

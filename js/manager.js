@@ -150,9 +150,12 @@
     var list = document.getElementById('specials-list');
     var specials = activeSpecials(state);
     list.innerHTML = specials.length ? specials.map(function (sp) {
-      return '<div class="queue-item"><div><b>' + esc(sp.name) + '</b> ' +
+      var img = sp.photo
+        ? '<img class="thumb" src="' + esc(sp.photo) + '" alt="' + esc(sp.name) + '" loading="lazy">'
+        : '';
+      return '<div class="queue-item"><div class="qi-main">' + img + '<div><b>' + esc(sp.name) + '</b> ' +
         '<span class="status collected">Save ' + formatRs(sp.saving) + '</span><br>' +
-        '<span class="muted small">' + esc(sp.category) + ' · ' + esc(sp.note || sp.desc) + '</span></div>' +
+        '<span class="muted small">' + esc(sp.category) + ' · ' + esc(sp.note || sp.desc) + '</span></div></div>' +
         '<div><span class="price" style="font-family:var(--font-display);font-size:1.15rem">' + formatRs(sp.price) +
         '</span> <s class="muted">' + formatRs(sp.usual) + '</s> ' +
         '<button type="button" class="mini-btn" data-remove-special="' + sp.id + '">Remove</button></div></div>';

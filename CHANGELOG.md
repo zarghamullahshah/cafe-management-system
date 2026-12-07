@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Staff PINs are no longer printed on the sign-in screens: the role
+  PIN grid on the counter board and the PIN hint on the manager
+  sign-in are gone, replaced by a note pointing at the README, which
+  now has a dedicated Demo PINs section. PIN login itself is
+  unchanged — Manager 4821, Barista 7315 and Cashier 9056 still work.
+- Today's specials in the manager dashboard now show each special's
+  photo as a thumbnail next to its name, so the board matches the
+  website.
+- Photos are pinned by tests: every menu item must carry a photo
+  path that exists in `assets/`, every active special must carry one
+  too, and the sign-in screens must print no PIN digits.
 - Phone tracking: the order form now asks for a mobile number (validated as a Pakistani 03XX-XXXXXXX mobile, stored normalised), the confirmation shows the number to track with, and the Track page accepts an order number or a phone number — a phone lookup shows the latest order on that number plus the customer's other orders. Seed orders carry phones, the counter board and manager inbox show them, and the sales CSV has a Phone column. New pure functions (`normalizePhone`, `isValidPhone`, `ordersByPhone`, `orderByPhone`), covered by tests.
 - One wait number everywhere: the hero, the queue line, the order confirmation, the track page and the counter board all derive from `queueWaitMinutes` — orders still being made today plus one prep cycle (7 minutes each), so an empty queue reads 7 minutes and a queue of three reads 28. `orderWaitMinutes` now includes the order's own prep cycle too (the first order in line waits 7 minutes, not 0) and only counts orders from the same date. The "seven minutes" claim in How it works is gone.
 - Cheapest price from the data: the hero "from Rs" stat is computed by `cheapestPrice` — the lowest price a guest can pay today, menu or special — so it reads Rs 180 while the chai special runs, Rs 200 without it, and can never flicker between loads.

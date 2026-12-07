@@ -10,8 +10,9 @@
 
 /* ================= Roles ================= */
 
-/* PINs are shown on the login page, same pattern as the restaurant
-   system — this is a single-device demo till, not a security boundary. */
+/* PINs are demo-only credentials for this single-device till, not a
+   security boundary. They are listed in the README; the sign-in
+   screens no longer print them. */
 var ROLES = {
   manager: { pin: '4821', label: 'Manager' },
   barista: { pin: '7315', label: 'Barista' },

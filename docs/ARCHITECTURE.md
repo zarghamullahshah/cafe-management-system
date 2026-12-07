@@ -70,9 +70,9 @@ Menu `category`: `Espresso & Coffee` | `Breakfast` | `Pastry Case`.
   inbox, sales history (last 7 days), daily close summary, menu
   editor (add item, edit price, mark sold out / back on menu),
   sales CSV export.
-- PINs (demo till, shown on the login pages on purpose): Manager
-  4821, Barista 7315, Cashier 9056. These are new PINs, not the
-  restaurant system's.
+- PINs (demo till, listed in the README — the sign-in screens no
+  longer print them): Manager 4821, Barista 7315, Cashier 9056.
+  These are new PINs, not the restaurant system's.
 - All pages read and write the same store, so a guest order appears
   on the counter board and in the manager's sales at once.
 

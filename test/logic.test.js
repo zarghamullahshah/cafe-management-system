@@ -3,7 +3,17 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const S = require('../js/store.js');
+
+/* The demo PINs — used here only to prove the sign-in screens no
+   longer print them. The values themselves live in js/store.js. */
+const DEMO_PINS = ['4821', '7315', '9056'];
+
+function repoFile(name) {
+  return fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+}
 
 const menuById = {};
 S.MENU.forEach((m) => { menuById[m.id] = m; });
@@ -317,4 +327,57 @@ test('setSpecials with an empty list clears the board', () => {
   const st = S.seedState();
   assert.equal(S.setSpecials(st, []), true);
   assert.deepEqual(S.activeSpecials(st), []);
+});
+
+/* Every menu item carries a photo, and the file is really in
+   assets/ — no item may render text-only on the order page. */
+test('every menu item carries a photo file that exists in assets/', () => {
+  assert.equal(S.MENU.length, 17);
+  const withoutPhoto = S.MENU.filter((m) => !m.photo);
+  assert.deepEqual(withoutPhoto.map((m) => m.id), []);
+  const missing = S.MENU.filter((m) => !fs.existsSync(path.join(__dirname, '..', m.photo)));
+  assert.deepEqual(missing.map((m) => m.id + ' -> ' + m.photo), []);
+  S.MENU.forEach((m) => assert.match(m.photo, /^assets\/menu-[a-z-]+\.jpg$/));
+});
+
+/* The specials board shows photos too — each active special carries
+   its item's photo, and the file exists. */
+test('seeded specials carry photos that exist in assets/', () => {
+  const st = S.seedState();
+  const sp = S.activeSpecials(st);
+  assert.equal(sp.length, 2);
+  sp.forEach((s) => {
+    assert.ok(s.photo, s.name + ' has no photo');
+    assert.ok(fs.existsSync(path.join(__dirname, '..', s.photo)), s.name + ' photo missing: ' + s.photo);
+  });
+  assert.equal(sp[0].photo, 'assets/menu-chai.jpg');
+  assert.equal(sp[1].photo, 'assets/menu-desi-breakfast.jpg');
+});
+
+/* The sign-in screens must print no PIN digits at all — the demo
+   PINs live in the README only. Login itself is unchanged (see the
+   roleForPin test above). */
+test('sign-in screens print no PINs and point at the README', () => {
+  ['counter.html', 'manager.html'].forEach((page) => {
+    const html = repoFile(page);
+    DEMO_PINS.forEach((pin) => assert.ok(!html.includes(pin), page + ' still prints PIN ' + pin));
+    assert.ok(html.includes('README'), page + ' does not point at the README for the demo PINs');
+  });
+  assert.ok(!repoFile('counter.html').includes('pin-grid'));
+});
+
+/* The render paths that a node test cannot execute (they need a DOM)
+   are pinned by reading the page scripts: the order menu, the
+   landing specials and the manager specials list must all emit an
+   <img> from the item's photo. */
+test('page scripts render photos: order menu, landing and manager specials', () => {
+  const orderJs = repoFile('js/order.js');
+  assert.ok(orderJs.includes("'<img src=\"' + esc(photoFor(m))"), 'order.js does not render the item photo');
+  const landingJs = repoFile('js/landing.js');
+  assert.ok(landingJs.includes("'<img src=\"' + esc(sp.photo)"), 'landing.js does not render the special photo');
+  const managerJs = repoFile('js/manager.js');
+  assert.ok(managerJs.includes("'<img class=\"thumb\" src=\"' + esc(sp.photo)"), 'manager.js does not render the special thumbnail');
+  const indexHtml = repoFile('index.html');
+  assert.ok(indexHtml.includes('assets/menu-chai.jpg'), 'landing fallback lacks the chai photo');
+  assert.ok(indexHtml.includes('assets/menu-desi-breakfast.jpg'), 'landing fallback lacks the desi breakfast photo');
 });

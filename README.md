@@ -19,10 +19,10 @@ order.
   being prepared → ready to collect → collected, with a live wait
   estimate. A phone lookup shows your latest order plus your other
   orders on that number.
-- **Counter board** (`counter.html`, staff) — PIN sign-in (Manager
-  4821, Barista 7315, Cashier 9056), live queue with one-tap status
-  moves new → preparing → ready → collected, cancel, today's sales
-  and the collected list. Refreshes itself every 5 seconds.
+- **Counter board** (`counter.html`, staff) — PIN sign-in (see Demo
+  PINs below), live queue with one-tap status moves new → preparing
+  → ready → collected, cancel, today's sales and the collected list.
+  Refreshes itself every 5 seconds.
 - **Manager dashboard** (`manager.html`, Manager PIN only) — today's
   sales in Rs, order count, average bill and best seller; orders
   inbox; sales history for the last 7 days; daily close summary
@@ -45,6 +45,16 @@ order.
   unconfigured — the site runs fully on localStorage and says
   "Local only" until the Worker is live. See `cloud/README.md`.
 
+## Demo PINs
+
+Staff sign-in uses a 4-digit role PIN. This is a single-device demo
+till, not a security boundary — the sign-in screens no longer print
+the PINs, so they are listed here only:
+
+- Manager — `4821` (counter board, manager dashboard, menu editor)
+- Barista — `7315` (counter board, brew bar)
+- Cashier — `9056` (counter board, taking orders)
+
 ## Run it
 
 Open `index.html` in any browser, or serve the folder:
@@ -60,10 +70,12 @@ python3 -m http.server 8000
 node --test test/logic.test.js
 ```
 
-27 tests cover order totals, queue transitions, wait estimates, daily
+31 tests cover order totals, queue transitions, wait estimates, daily
 sales, best seller, category splits, daily close, PIN roles and
 permissions, menu editing and CSV export, plus phone validation and
-lookup, the single wait number and the cheapest price. One more pins
+lookup, the single wait number and the cheapest price, menu and
+specials photo coverage, and the sign-in screens printing no PINs.
+One more pins
 the landing page's numbers to the menu data, so the stats can never
 drift from the real menu.
 
