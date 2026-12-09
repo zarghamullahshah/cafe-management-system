@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Order page shows the menu without JavaScript now (2026-12-09): the
+  category tabs and all 8 Espresso & Coffee cards are in the HTML
+  itself, so the page is no longer blank with JS off; the scripts
+  still rebuild the grid when they run. The landing's no-JS numbers
+  now match the seed too — cheapest Rs 180, 28 minutes from order
+  to cup, and the queue line states the seeded 3 orders ahead
+  instead of "Loading the queue…". The landing menu is labelled a
+  preview ("Showing 6 of 17 items").
 - Phone nav no longer dead-ends (2026-12-07): the ≤860px rule hides
   every nav link that is not a button, so the order, track, counter
   and manager pages showed only the brand on a phone. Each now keeps

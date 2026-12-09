@@ -423,3 +423,31 @@ test('every page nav keeps one pill link visible on phones', () => {
       page + ' nav has no pill link to ' + href + ' for phones');
   });
 });
+
+/* The order page rendered its tabs and menu grid from JS only, so with
+   JS off it was blank. The tabs and the 8 Espresso & Coffee cards now
+   ship in the HTML; the scripts rebuild them when they run. The
+   landing's static numbers match the seed: cheapest Rs 180 (the
+   morning karak special), 28 minutes from order to cup with 3 orders
+   waiting, and the menu section says it shows 6 of 17. */
+test('order page menu is in the HTML before JS', () => {
+  const html = repoFile('order.html');
+  const tabs = html.slice(html.indexOf('id="menu-tabs"'), html.indexOf('id="menu-grid"'));
+  ['Espresso &amp; Coffee', 'Breakfast', 'Pastry Case'].forEach((c) => {
+    assert.ok(tabs.includes('data-cat="' + c + '"'), 'order tabs miss ' + c);
+  });
+  const grid = html.slice(html.indexOf('id="menu-grid"'));
+  S.MENU.filter((m) => m.category === 'Espresso & Coffee').forEach((m) => {
+    assert.ok(grid.includes('<h3>' + m.name + '</h3>'), 'order grid misses ' + m.name);
+    assert.ok(grid.includes('Rs ' + m.price), 'order grid misses price for ' + m.name);
+  });
+});
+
+test('landing static numbers match the seed', () => {
+  const html = repoFile('index.html');
+  assert.ok(html.includes('id="stat-cheapest" data-count="180">180<'), 'cheapest fallback is not Rs 180');
+  assert.ok(html.includes('id="stat-wait" data-count="28">28<'), 'wait fallback is not 28 minutes');
+  assert.ok(html.includes('3 orders are ahead of you in the queue right now'), 'queue line has no static fallback');
+  assert.ok(!html.includes('Loading the queue'), 'queue line still says Loading');
+  assert.ok(html.includes('Showing 6 of 17 items'), 'menu preview is not labelled 6 of 17');
+});
